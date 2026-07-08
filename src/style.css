@@ -324,12 +324,7 @@ header .sub {
   flex-direction: column;
   gap: 8px;
   width: 100%;
-}
-@media (min-width: 560px) {
-  .appli-rows {
-    min-width: 360px;
-    width: auto;
-  }
+  min-width: 0;
 }
 .appli-row {
   display: flex;
