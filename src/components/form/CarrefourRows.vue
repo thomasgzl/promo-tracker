@@ -61,14 +61,14 @@ defineExpose({ reset, setRows, getRows });
   <div class="appli-rows">
     <div v-for="(row, i) in rows" :key="row.key" class="appli-row">
       <span class="appli-row-num">{{ i + 1 }}.</span>
-      <div class="form-group" style="width: 148px">
-        <select v-model="row.type" style="height: 36px">
+      <div class="form-group reduc-field--type">
+        <select v-model="row.type">
           <option v-for="o in TYPE_OPTIONS" :key="o.value" :value="o.value">
             {{ o.label }}
           </option>
         </select>
       </div>
-      <div class="form-group" style="width: 76px">
+      <div class="form-group reduc-field--value">
         <div class="input-with-unit">
           <input
             type="number"
@@ -76,12 +76,11 @@ defineExpose({ reset, setRows, getRows });
             :placeholder="row.unit === 'eur' ? '0.70' : '20'"
             :step="row.unit === 'eur' ? '0.01' : '1'"
             min="0"
-            style="height: 36px"
           />
           <span class="input-unit">{{ row.unit === "eur" ? "€" : "%" }}</span>
         </div>
       </div>
-      <div class="toggle-unit carrefour-toggle" style="width: 60px; height: 36px">
+      <div class="toggle-unit carrefour-toggle">
         <button
           type="button"
           :class="{ active: row.unit === 'pct' }"

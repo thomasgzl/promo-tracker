@@ -8,7 +8,7 @@ const emit = defineEmits(["update:tab"]);
 </script>
 
 <template>
-  <div class="tabs">
+  <div class="tabs" :class="{ 'tabs--archive': tab === 'archive' }">
     <button
       class="tab-btn"
       :class="{ active: tab === 'active' }"
@@ -17,7 +17,7 @@ const emit = defineEmits(["update:tab"]);
       🛒 En cours <span class="tab-count">{{ activeCount }}</span>
     </button>
     <button
-      class="tab-btn tab-archive"
+      class="tab-btn"
       :class="{ active: tab === 'archive' }"
       @click="emit('update:tab', 'archive')"
     >

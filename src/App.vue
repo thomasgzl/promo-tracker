@@ -6,8 +6,8 @@ import StatsBar from "./components/StatsBar.vue";
 import ProductForm from "./components/ProductForm.vue";
 import TabsNav from "./components/TabsNav.vue";
 import FilterBar from "./components/FilterBar.vue";
-import PromoTable from "./components/PromoTable.vue";
-import ArchiveTable from "./components/ArchiveTable.vue";
+import PromoList from "./components/PromoList.vue";
+import ArchiveList from "./components/ArchiveList.vue";
 
 const store = usePromoStore();
 
@@ -41,17 +41,21 @@ const lastUpdateText = computed(() => {
       @update:tab="store.setTab"
     />
 
-    <div class="tab-panel" :class="{ active: store.tab.value === 'active' }">
-      <FilterBar :filter="store.filter.value" @update:filter="store.setFilter" />
-      <PromoTable
-        :items="store.filteredActiveItems.value"
-        :filter="store.filter.value"
-      />
-    </div>
-
-    <div class="tab-panel" :class="{ active: store.tab.value === 'archive' }">
-      <ArchiveTable :items="store.archiveItems.value" />
-    </div>
+    <Transition name="fade" mode="out-in">
+      <div v-if="store.tab.value === 'active'" key="active">
+        <FilterBar
+          :filter="store.filter.value"
+          @update:filter="store.setFilter"
+        />
+        <PromoList
+          :items="store.filteredActiveItems.value"
+          :filter="store.filter.value"
+        />
+      </div>
+      <div v-else key="archive">
+        <ArchiveList :items="store.archiveItems.value" />
+      </div>
+    </Transition>
 
     <div class="save-note">{{ lastUpdateText }}</div>
   </div>

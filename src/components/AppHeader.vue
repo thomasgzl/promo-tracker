@@ -11,9 +11,9 @@ const MESSAGES = {
 };
 const COLORS = {
   loading: "#b0a898",
-  saving: "#b87b10",
-  ok: "#2d7a4f",
-  error: "#c84b2f",
+  saving: "#e79b1e",
+  ok: "#4ade95",
+  error: "#e8836a",
 };
 </script>
 
@@ -21,9 +21,7 @@ const COLORS = {
   <header>
     <div>
       <h1>Promo<span>Tracker</span></h1>
-      <div style="font-size: 0.78rem; color: #b0a898; margin-top: 4px">
-        Carrefour Annecy · Remboursements
-      </div>
+      <div class="tagline">Carrefour Annecy · Remboursements</div>
     </div>
     <div class="sub">
       <span
