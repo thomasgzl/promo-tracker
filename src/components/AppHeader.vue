@@ -1,7 +1,11 @@
 <script setup>
+import { useTheme } from "../composables/useTheme";
+
 const props = defineProps({
   syncStatus: { type: String, required: true },
 });
+
+const { theme, toggleTheme } = useTheme();
 
 const MESSAGES = {
   loading: "🔄 Chargement…",
@@ -27,6 +31,17 @@ const COLORS = {
       <span
         :style="{ color: COLORS[props.syncStatus], fontWeight: 600 }"
       >{{ MESSAGES[props.syncStatus] }}</span>
+      <button
+        class="theme-toggle"
+        type="button"
+        :title="theme === 'dark' ? 'Passer en thème clair' : 'Passer en thème sombre'"
+        :aria-label="theme === 'dark' ? 'Passer en thème clair' : 'Passer en thème sombre'"
+        @click="toggleTheme"
+      >
+        <Transition name="theme-icon" mode="out-in">
+          <span :key="theme">{{ theme === "dark" ? "☀️" : "🌙" }}</span>
+        </Transition>
+      </button>
     </div>
   </header>
 </template>
